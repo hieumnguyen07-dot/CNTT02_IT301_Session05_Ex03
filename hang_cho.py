@@ -1,4 +1,6 @@
 """Hàng chờ yêu cầu đặt xe GrabCar tại sân bay."""
+
+
 class RideQueue:
     # Hàng chờ yêu cầu đặt xe: ai đặt trước được phục vụ trước.
     # serve() trả mã yêu cầu được phục vụ, hàng rỗng trả None.
@@ -11,12 +13,18 @@ class RideQueue:
         self._items.append(code)
 
     def serve(self):
-        return self._items.pop()
+        if not self._items:
+            return None
+        return self._items.pop(0)
 
     def position(self, code):
-        return self._items.index(code)
+        if code not in self._items:
+            return None
+        return self._items.index(code) + 1
 
     def cancel(self, code):
+        if code not in self._items:
+            return False
         self._items.remove(code)
         return True
 
@@ -33,3 +41,6 @@ if __name__ == "__main__":
     print("Vị trí của YC09:", q.position("YC09"))
     print("Hủy YC03:", q.cancel("YC03"), "| hủy YC09:", q.cancel("YC09"))
     print("Phục vụ:", q.serve(), "| tiếp:", q.serve(), "| còn lại:", q.size())
+
+
+
